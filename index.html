@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEN Studio — Wyrusz i odkrywaj</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --cream:      #F5EFE6;
+      --cream-dark: #EDE4D6;
+      --sand:       #C8B49A;
+      --sand-mid:   #A8927A;
+      --stone:      #6B5E52;
+      --stone-dark: #3C342C;
+      --ink:        #1C1611;
+      --white:      #FDFAF6;
+      --rule:       #D6CABC;
+
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Inter', system-ui, sans-serif;
+    }
+
+    /* ─── RESET ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    img  { display: block; max-width: 100%; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      transition: background 0.4s, border-color 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(245,239,230,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      background: var(--stone-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 60px 56px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Giant background "HEN" letters */
+    .hero-bg-text {
+      position: absolute;
+      bottom: -30px;
+      left: -20px;
+      font-family: var(--serif);
+      font-size: 36vw;
+      font-weight: 600;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      pointer-events: none;
+      white-space: nowrap;
+      letter-spacing: -8px;
+    }
+
+    .hero-season {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .hero-brand {
+      position: relative;
+      margin-bottom: 32px;
+    }
+
+    .hero-brand-name {
+      font-family: var(--serif);
+      font-size: clamp(4.5rem, 10vw, 8rem);
+      font-weight: 300;
+      line-height: 0.9;
+      color: var(--cream);
+      letter-spacing: -2px;
+      display: block;
+    }
+
+    .hero-brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      color: var(--sand);
+      display: block;
+      margin-top: 10px;
+    }
+
+    .hero-rule {
+      width: 48px;
+      height: 1px;
+      background: var(--sand-mid);
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .hero-tagline {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--cream-dark);
+      line-height: 1.4;
+      margin-bottom: 44px;
+      position: relative;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 14px 32px;
+      position: relative;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .hero-cta:hover {
+      border-color: var(--sand);
+      background: rgba(200,180,154,0.1);
+    }
+
+    .hero-cta-arrow {
+      font-size: 16px;
+      transition: transform 0.3s;
+    }
+
+    .hero-cta:hover .hero-cta-arrow { transform: translateX(4px); }
+
+    /* Right side */
+    .hero-right {
+      background: var(--cream-dark);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image-area {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mountain silhouette SVG art */
+    .mountain-art {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 65%;
+      opacity: 0.18;
+    }
+
+    .hero-img-label {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--stone);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    .hero-img-circle {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 1px solid var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-img-circle::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(168,146,122,0.4);
+    }
+
+    .hero-img-inner {
+      text-align: center;
+    }
+
+    .hero-img-icon {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+      opacity: 0.5;
+    }
+
+    .hero-img-text {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    .hero-bottom-strip {
+      border-top: 1px solid var(--rule);
+      padding: 20px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-bottom-kv {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    /* ─── TICKER ─── */
+    .ticker {
+      background: var(--stone-dark);
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+    }
+
+    .ticker-item {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-right: 60px;
+    }
+
+    .ticker-dot {
+      display: inline-block;
+      width: 3px;
+      height: 3px;
+      background: var(--sand-mid);
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 60px;
+      margin-bottom: 1px;
+    }
+
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── MANIFESTO ─── */
+    .manifesto {
+      padding: 110px 48px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 0 80px;
+      align-items: start;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .manifesto-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--stone);
+      padding-top: 8px;
+    }
+
+    .manifesto-text {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .manifesto-text em {
+      font-style: italic;
+      color: var(--stone);
+    }
+
+    /* ─── VALUES ─── */
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .value-card {
+      padding: 64px 48px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .value-card:last-child { border-right: none; }
+
+    .value-num {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--sand);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .value-name {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .value-desc {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--stone);
+    }
+
+    /* ─── COLLECTION ─── */
+    .collection {
+      padding: 100px 48px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .collection-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 56px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .collection-title {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    .collection-link {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .collection-link:hover { color: var(--ink); border-color: var(--ink); }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .product-card {
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .product-img {
+      aspect-ratio: 3/4;
+      background: var(--cream-dark);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+    }
+
+    .product-card:nth-child(2) .product-img { background: #DDD5C8; }
+    .product-card:nth-child(3) .product-img { background: #C8BFB2; }
+
+    /* Mountain scene in product card */
+    .product-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .product-scene svg {
+      width: 100%;
+      height: 55%;
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--stone-dark);
+      background: rgba(245,239,230,0.85);
+      padding: 5px 12px;
+    }
+
+    .product-info {
+      padding: 22px 24px 26px;
+    }
+
+    .product-name {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .product-sub {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    /* ─── BIG QUOTE ─── */
+    .big-quote {
+      background: var(--stone-dark);
+      padding: 120px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .big-quote::before {
+      content: '"';
+      position: absolute;
+      font-family: var(--serif);
+      font-size: 40vw;
+      font-weight: 600;
+      color: rgba(255,255,255,0.03);
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .big-quote-text {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.5;
+      max-width: 860px;
+      margin: 0 auto 24px;
+      position: relative;
+    }
+
+    .big-quote-attr {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--sand-mid);
+    }
+
+    /* ─── MATERIALS ─── */
+    .materials {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--rule);
+    }
+
+    .materials-text {
+      padding: 90px 56px 90px 48px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .materials-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 28px;
+    }
+
+    .materials-title {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .materials-body {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--stone);
+      margin-bottom: 36px;
+    }
+
+    .materials-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .materials-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--stone-dark);
+    }
+
+    .materials-list li::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--sand);
+    }
+
+    .materials-visual {
+      background: var(--cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .materials-visual svg {
+      width: 60%;
+      opacity: 0.25;
+    }
+
+    .materials-visual-label {
+      position: absolute;
+      bottom: 32px;
+      right: 32px;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    /* ─── NEWSLETTER ─── */
+    .newsletter {
+      padding: 100px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 80px;
+      align-items: center;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .newsletter-text {}
+
+    .newsletter-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 16px;
+    }
+
+    .newsletter-title {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .newsletter-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      background: transparent;
+      padding: 14px 0;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .newsletter-input::placeholder { color: var(--sand-mid); }
+    .newsletter-input:focus { border-color: var(--stone); }
+
+    .newsletter-btn {
+      align-self: flex-start;
+      margin-top: 8px;
+      background: var(--stone-dark);
+      color: var(--cream);
+      border: none;
+      padding: 14px 40px;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .newsletter-btn:hover { background: var(--stone); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 52px 48px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .footer-copy {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: var(--stone);
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: flex-end;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 860px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { min-height: 100vh; padding: 100px 28px 60px; }
+      .manifesto { grid-template-columns: 1fr; gap: 20px 0; padding: 64px 28px; }
+      .values { grid-template-columns: 1fr; }
+      .value-card { border-right: none; border-bottom: 1px solid var(--rule); padding: 44px 28px; }
+      .collection { padding: 64px 28px; }
+      .collection-grid { grid-template-columns: 1fr; gap: 2px; }
+      .big-quote { padding: 80px 28px; }
+      .materials { grid-template-columns: 1fr; }
+      .materials-text { padding: 60px 28px; border-right: none; border-bottom: 1px solid var(--rule); }
+      .materials-visual { min-height: 240px; }
+      .newsletter { grid-template-columns: 1fr; gap: 40px 0; padding: 64px 28px; }
+      footer { grid-template-columns: 1fr; gap: 12px; padding: 40px 28px; }
+      .footer-links { justify-content: flex-start; }
+      .footer-copy { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a class="nav-logo" href="#">HEN Studio</a>
+    <ul class="nav-links">
+      <li><a href="#collection">Kolekcja</a></li>
+      <li><a href="#filozofia">Filozofia</a></li>
+      <li><a href="#materialy">Materiały</a></li>
+      <li><a href="#newsletter">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-bg-text">HEN</div>
+
+      <span class="hero-season">Kolekcja — Wiosna 2026</span>
+
+      <div class="hero-brand">
+        <span class="hero-brand-name">HEN</span>
+        <span class="hero-brand-sub">Studio</span>
+      </div>
+
+      <div class="hero-rule"></div>
+
+      <p class="hero-tagline">Wyrusz<br>i odkrywaj.</p>
+
+      <a class="hero-cta" href="#collection">
+        Odkryj kolekcję
+        <span class="hero-cta-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-image-area">
+        <span class="hero-img-label">SS 2026</span>
+
+        <svg class="mountain-art" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="0,400 160,80 280,220 400,40 540,200 640,100 800,400" fill="#6B5E52"/>
+        </svg>
+
+        <div class="hero-img-circle">
+          <div class="hero-img-inner">
+            <div class="hero-img-icon">⌂</div>
+            <div class="hero-img-text">Zdjęcie wkrótce</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-strip">
+        <span class="hero-bottom-kv">Natura · Ruch · Wolność</span>
+        <span class="hero-bottom-kv">hen-studio.pl</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <span class="ticker-track">
+      <span class="ticker-item">Nowa kolekcja</span>
+      <span class="ticker-dot"></span>
+      <span class="ticker-item">Wyrusz i odkrywaj</span>
+      <span class="ticker-dot"></span>
+      <span class="ticker-item">Ubrania dla wolnych</span>
+      <span class="ticker-dot"></span>
+      <span class="ticker-item">Góry, szlaki, przestrzeń</span>
+      <span class="ticker-dot"></span>
+      <span class="ticker-item">Nowa kolekcja</span>
+      <span class="ticker-dot"></span>
+      <span class="ticker-item">Wyrusz i odkrywaj</span>
+      <span class="ticker-dot"></span>
+      <span class="ticker-item">Ubrania dla wolnych</span>
+      <span class="ticker-dot"></span>
+      <span class="ticker-item">Góry, szlaki, przestrzeń</span>
+      <span class="ticker-dot"></span>
+    </span>
+  </div>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="filozofia">
+    <span class="manifesto-label">Nasza filozofia</span>
+    <h2 class="manifesto-text">
+      Ubrania tworzone dla tych,<br>
+      którzy idą <em>własną ścieżką</em> —<br>
+      przez góry, lasy i otwarte przestrzenie.
+    </h2>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values">
+    <div class="value-card">
+      <div class="value-num">01</div>
+      <div class="value-name">Natura</div>
+      <p class="value-desc">Materiały, które żyją razem z tobą. Wybieramy tkaniny bliskie naturze — oddychające, trwałe i piękne w każdych warunkach.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-num">02</div>
+      <div class="value-name">Ruch</div>
+      <p class="value-desc">Projektujemy z myślą o ciele w ruchu. Każdy krój, każde szycie — przemyślane tak, by nie ograniczały kroku.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-num">03</div>
+      <div class="value-name">Wolność</div>
+      <p class="value-desc">Elegancja bez kompromisu. Wyglądasz dobrze — w kawiarni u podnóża szlaku, i na szczycie, z wiatrem w twarzy.</p>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="collection" id="collection">
+    <div class="collection-header">
+      <h2 class="collection-title">Kolekcja SS 2026</h2>
+      <a class="collection-link" href="#">Wszystkie produkty →</a>
+    </div>
+    <div class="collection-grid">
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-scene">
+            <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="0,300 120,60 220,180 320,80 400,300" fill="rgba(60,52,44,0.3)"/>
+            </svg>
+          </div>
+          <span class="product-tag">Okrycia</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Seria Górska</div>
+          <div class="product-sub">Kurtki & Wiatrówki</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-scene">
+            <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="0,300 80,100 180,200 280,50 400,300" fill="rgba(60,52,44,0.25)"/>
+            </svg>
+          </div>
+          <span class="product-tag">Spodenki & Spodnie</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Seria Szlak</div>
+          <div class="product-sub">Spodnie & Szorty</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-scene">
+            <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="0,300 100,120 200,220 300,90 400,300" fill="rgba(60,52,44,0.2)"/>
+            </svg>
+          </div>
+          <span class="product-tag">Akcesoria</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Horyzont</div>
+          <div class="product-sub">Torby & Akcesoria</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BIG QUOTE -->
+  <section class="big-quote">
+    <p class="big-quote-text">
+      "Każdy szczyt zaczyna się od pierwszego kroku.<br>Zadbajmy o to, żebyś wyglądał dobrze przy każdym z nich."
+    </p>
+    <span class="big-quote-attr">HEN Studio — założyciel</span>
+  </section>
+
+  <!-- MATERIALS -->
+  <section class="materials" id="materialy">
+    <div class="materials-text">
+      <div class="materials-label">Tkaniny & Wykonanie</div>
+      <h2 class="materials-title">Stworzone z intencją.<br>Szyte z dbałością.</h2>
+      <p class="materials-body">
+        Każdy element kolekcji HEN Studio przechodzi przez staranną selekcję. Pracujemy tylko z tkaninami, które sprostają górskim szlakom, a jednocześnie zachowają swoją elegancję przez lata.
+      </p>
+      <ul class="materials-list">
+        <li>Wełna Merino</li>
+        <li>Organiczna bawełna</li>
+        <li>Recyklingowany poliester</li>
+        <li>Naturalne barwniki</li>
+      </ul>
+    </div>
+
+    <div class="materials-visual">
+      <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Pine tree silhouettes -->
+        <polygon points="150,20 100,160 200,160" fill="#6B5E52"/>
+        <polygon points="150,80 90,200 210,200" fill="#6B5E52"/>
+        <rect x="138" y="200" width="24" height="40" fill="#6B5E52"/>
+        <polygon points="60,60 20,170 100,170" fill="#6B5E52" opacity="0.6"/>
+        <polygon points="60,110 10,210 110,210" fill="#6B5E52" opacity="0.6"/>
+        <rect x="52" y="210" width="16" height="30" fill="#6B5E52" opacity="0.6"/>
+        <polygon points="240,60 200,170 280,170" fill="#6B5E52" opacity="0.6"/>
+        <polygon points="240,110 190,210 290,210" fill="#6B5E52" opacity="0.6"/>
+        <rect x="232" y="210" width="16" height="30" fill="#6B5E52" opacity="0.6"/>
+      </svg>
+      <span class="materials-visual-label">Natura jako materiał</span>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="newsletter">
+    <div class="newsletter-text">
+      <div class="newsletter-label">Bądź pierwszy</div>
+      <h2 class="newsletter-title">Dowiedz się jako<br>pierwszy o nowej kolekcji.</h2>
+    </div>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input class="newsletter-input" type="text" placeholder="Imię" />
+      <input class="newsletter-input" type="email" placeholder="Adres e-mail" />
+      <button class="newsletter-btn">Zapisz się →</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">HEN Studio</span>
+    <span class="footer-copy">© 2026 HEN Studio. Wszelkie prawa zastrzeżone.</span>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">Polityka prywatności</a>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Newsletter submit
+    document.querySelector('.newsletter-btn').addEventListener('click', function() {
+      const email = document.querySelector('input[type="email"]').value;
+      if (email) {
+        this.textContent = 'Dziękujemy ✓';
+        this.style.background = '#6B5E52';
+      }
+    });
+  </script>
+
+</body>
+</html>
